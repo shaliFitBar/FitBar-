@@ -267,7 +267,50 @@ footer{background:var(--black);padding:60px 40px 32px;}
   .tier-grid,.phil-grid,.ltad-grid,.nutr-steps,.journey-grid{grid-template-columns:1fr;}
   .hero-l{padding:48px 24px;}
   .split-content,.age-card,.apc,.ind-card{padding:36px 24px;}
+  .trk-layout{grid-template-columns:1fr!important;}
+  .trk-groups{grid-template-columns:1fr 1fr!important;}
+  .trk-form-row{grid-template-columns:1fr 1fr!important;}
+  .trk-form-row .trk-add-btn{grid-column:1/-1;}
 }
+
+/* ── MEAL TRACKER ── */
+.trk-layout{display:grid;grid-template-columns:1.3fr 1fr;gap:1px;background:var(--border);margin-top:32px;}
+.trk-panel{background:var(--white);padding:32px;}
+.trk-panel h3{margin-bottom:16px;}
+.trk-datebar{display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.trk-datebar input[type=date]{font-family:'Inter',sans-serif;font-size:13px;color:var(--text);border:1.5px solid var(--border);padding:9px 12px;background:var(--white);}
+.trk-datebar button{background:transparent;border:1.5px solid var(--border);color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;padding:9px 14px;cursor:pointer;transition:all .15s;}
+.trk-datebar button:hover{border-color:var(--sage);color:var(--sage);}
+.trk-form{display:flex;flex-direction:column;gap:12px;background:var(--sage-lt);padding:20px;margin-bottom:24px;border-left:3px solid var(--sage);}
+.trk-form-row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;align-items:end;}
+.trk-field label{display:block;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.trk-field select,.trk-field input{width:100%;font-family:'Inter',sans-serif;font-size:13px;color:var(--text);border:1.5px solid var(--border);padding:10px 11px;background:var(--white);}
+.trk-field select:focus,.trk-field input:focus{outline:none;border-color:var(--sage);}
+.trk-custom-toggle{font-size:11px;color:var(--sage);cursor:pointer;font-weight:600;text-decoration:underline;align-self:flex-start;}
+.trk-add-btn{background:var(--sage);color:var(--white);border:none;padding:10px 18px;font-family:'Oswald',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .15s;}
+.trk-add-btn:hover{background:var(--sage-dk);}
+.trk-log{list-style:none;}
+.trk-log li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);}
+.trk-log li:last-child{border-bottom:none;}
+.trk-entry-name{font-size:13px;font-weight:600;color:var(--black);}
+.trk-entry-meta{font-size:11px;color:var(--muted);margin-top:2px;}
+.trk-entry-badge{font-size:8.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--sage);background:var(--sage-lt);padding:3px 7px;border-radius:2px;white-space:nowrap;}
+.trk-remove{background:none;border:none;color:var(--muted);font-size:16px;line-height:1;cursor:pointer;padding:4px 6px;}
+.trk-remove:hover{color:#B84A4A;}
+.trk-empty{font-size:12.5px;color:var(--muted);font-style:italic;padding:8px 0;}
+.trk-groups{display:grid;grid-template-columns:1fr;gap:16px;}
+.trk-group-card{}
+.trk-group-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+.trk-group-name{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--black);}
+.trk-group-count{font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;color:var(--sage);}
+.trk-group-count.over{color:var(--amber);}
+.trk-bar-track{height:8px;background:var(--sage-lt);overflow:hidden;}
+.trk-bar-fill{height:100%;background:var(--sage);transition:width .25s ease;}
+.trk-bar-fill.over{background:var(--amber);}
+.trk-group-sub{font-size:10.5px;color:var(--muted);margin-top:4px;}
+.trk-summary-total{display:flex;justify-content:space-between;align-items:center;padding:16px 0 4px;margin-top:8px;border-top:1px solid var(--border);}
+.trk-summary-total p{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.trk-summary-total span{font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;color:var(--black);}
 </style>
 </head>
 <body>
@@ -281,6 +324,7 @@ footer{background:var(--black);padding:60px 40px 32px;}
     <a onclick="go('coaching')">Coaching</a>
     <a onclick="go('youth')">Youth</a>
     <a onclick="go('nutrition')">Nutrition</a>
+    <a onclick="go('tracker')">Meal Tracker</a>
     <a onclick="go('independent')">Independent</a>
     <a onclick="go('about')">About</a>
     <a href="https://form.jotform.com/Shalika_FitBar/apply-for-coaching-at-fitbar" target="_blank" class="nav-cta btn btn-sage">Apply Now</a>
@@ -292,6 +336,7 @@ footer{background:var(--black);padding:60px 40px 32px;}
   <a onclick="go('coaching');closeMob()">Coaching</a>
   <a onclick="go('youth');closeMob()">Youth Coaching</a>
   <a onclick="go('nutrition');closeMob()">Nutrition</a>
+  <a onclick="go('tracker');closeMob()">Meal Tracker</a>
   <a onclick="go('independent');closeMob()">Independent Training</a>
   <a onclick="go('about');closeMob()">About Shalika</a>
   <a href="https://form.jotform.com/Shalika_FitBar/apply-for-coaching-at-fitbar" target="_blank" onclick="closeMob()">Apply for Coaching</a>
@@ -1174,6 +1219,85 @@ footer{background:var(--black);padding:60px 40px 32px;}
 </div>
 </div>
 
+<!-- ═══════════════════════ MEAL TRACKER ═══════════════════════ -->
+<div id="page-tracker" class="page">
+<div style="height:64px;"></div>
+<section class="sec sec-cream">
+  <div class="wrap">
+    <span class="tag">Free Tool · Based on the Australian Guide to Healthy Eating</span>
+    <h2>Meal <em>Tracker.</em></h2>
+    <p class="lead" style="margin-bottom:8px;">Log what you eat by serve size and food group — no calorie counting. See where your day actually lands against the five core food groups, right in your browser.</p>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:32px;">Saved privately on this device only — nothing is sent anywhere.</p>
+
+    <div class="trk-layout">
+      <div class="trk-panel">
+        <div class="trk-datebar">
+          <button type="button" onclick="trkShiftDay(-1)">← Prev Day</button>
+          <input type="date" id="trk-date" onchange="trkRender()">
+          <button type="button" onclick="trkToday()">Today</button>
+          <button type="button" onclick="trkShiftDay(1)">Next Day →</button>
+        </div>
+
+        <h3>Add a food</h3>
+        <div class="trk-form">
+          <div class="trk-form-row" id="trk-db-row">
+            <div class="trk-field">
+              <label>Food</label>
+              <select id="trk-food-select" onchange="trkUpdateServeHint()"></select>
+            </div>
+            <div class="trk-field">
+              <label>Serves</label>
+              <input type="number" id="trk-serves" min="0.25" step="0.25" value="1">
+            </div>
+            <div class="trk-field">
+              <label>Serve size</label>
+              <input type="text" id="trk-serve-hint" readonly>
+            </div>
+            <button type="button" class="trk-add-btn" onclick="trkAddFromDb()">Add</button>
+          </div>
+          <span class="trk-custom-toggle" onclick="trkToggleCustom()" id="trk-custom-link">+ Add a custom food not on the list</span>
+          <div class="trk-form-row" id="trk-custom-row" style="display:none;">
+            <div class="trk-field">
+              <label>Food name</label>
+              <input type="text" id="trk-custom-name" placeholder="e.g. Homemade soup">
+            </div>
+            <div class="trk-field">
+              <label>Food group</label>
+              <select id="trk-custom-group"></select>
+            </div>
+            <div class="trk-field">
+              <label>Serves</label>
+              <input type="number" id="trk-custom-serves" min="0.25" step="0.25" value="1">
+            </div>
+            <button type="button" class="trk-add-btn" onclick="trkAddCustom()">Add</button>
+          </div>
+        </div>
+
+        <h3>Today's log</h3>
+        <ul class="trk-log" id="trk-log"></ul>
+      </div>
+
+      <div class="trk-panel" style="background:var(--sage-lt);">
+        <h3>Food group balance</h3>
+        <div class="trk-groups" id="trk-groups"></div>
+        <div class="trk-summary-total">
+          <p>Discretionary (extras)</p>
+          <span id="trk-discretionary">0</span>
+        </div>
+        <p style="font-size:10.5px;color:var(--muted);margin-top:6px;">Occasional "extra" foods — chips, chocolate, soft drink, etc. Not part of the five core groups; the guideline is to keep these occasional.</p>
+        <div style="margin-top:24px;background:rgba(255,255,255,.6);padding:14px 16px;border-left:3px solid var(--sage);">
+          <p style="font-size:11px;color:var(--muted);line-height:1.65;">Targets shown are general adult daily serve recommendations from the Australian Guide to Healthy Eating. They are a starting reference, not individual medical advice — Shalika's <a onclick="go('nutrition')" style="color:var(--sage);font-weight:600;cursor:pointer;">Nutrition Plan</a> tailors this to you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="band band-black">
+  <h2>Want this built into<br><em>a real plan for your body?</em></h2>
+  <button onclick="go('nutrition')" class="btn btn-sage">View Nutrition Plan <span class="arr">→</span></button>
+</div>
+</div>
+
 <!-- ═══════════════════════ INDEPENDENT ═══════════════════════ -->
 <div id="page-independent" class="page">
 <div style="height:64px;"></div>
@@ -1408,6 +1532,192 @@ function go(id){
 }
 function toggleMob(){document.getElementById('mob').classList.toggle('open');}
 function closeMob(){document.getElementById('mob').classList.remove('open');}
+
+/* ── MEAL TRACKER ── */
+const TRK_GROUPS={
+  grains:{name:'Grain (Cereal) Foods',target:6},
+  veg:{name:'Vegetables & Legumes',target:5},
+  fruit:{name:'Fruit',target:2},
+  dairy:{name:'Dairy & Alternatives',target:2.5},
+  protein:{name:'Meat, Fish, Eggs, Tofu, Nuts & Legumes',target:2.5}
+};
+const TRK_DB=[
+  {name:'Bread',group:'grains',serve:'1 slice (40g)'},
+  {name:'Wholemeal wrap',group:'grains',serve:'1 small wrap (40g)'},
+  {name:'Cooked rice or pasta',group:'grains',serve:'1/2 cup (75-120g)'},
+  {name:'Breakfast cereal (flakes)',group:'grains',serve:'2/3 cup (30g)'},
+  {name:'Rolled oats (cooked)',group:'grains',serve:'1/2 cup (120g)'},
+  {name:'Crispbread / rice cakes',group:'grains',serve:'3 crackers (35g)'},
+  {name:'Cooked vegetables (mixed)',group:'veg',serve:'1/2 cup (75g)'},
+  {name:'Salad vegetables',group:'veg',serve:'1 cup (75g)'},
+  {name:'Potato / sweet potato',group:'veg',serve:'1/2 medium (75g)'},
+  {name:'Cooked legumes / beans',group:'veg',serve:'1/2 cup (75g)'},
+  {name:'Cherry tomatoes',group:'veg',serve:'1 cup (75g)'},
+  {name:'Pumpkin / squash',group:'veg',serve:'1/2 cup (75g)'},
+  {name:'Apple / banana / orange',group:'fruit',serve:'1 medium piece (150g)'},
+  {name:'Berries',group:'fruit',serve:'1 cup (150g)'},
+  {name:'Chopped / canned fruit',group:'fruit',serve:'1 cup (150g)'},
+  {name:'Dried fruit',group:'fruit',serve:'1/2 tbsp / 4 pieces (30g)'},
+  {name:'Milk (dairy or fortified soy)',group:'dairy',serve:'1 cup / 250ml'},
+  {name:'Yoghurt',group:'dairy',serve:'200g tub'},
+  {name:'Cheese (hard)',group:'dairy',serve:'2 slices (40g)'},
+  {name:'Ricotta / cottage cheese',group:'dairy',serve:'1/2 cup (120g)'},
+  {name:'Cooked lean beef / lamb / pork',group:'protein',serve:'65g cooked'},
+  {name:'Cooked chicken / poultry',group:'protein',serve:'80g cooked'},
+  {name:'Cooked fish / seafood',group:'protein',serve:'100g cooked'},
+  {name:'Eggs',group:'protein',serve:'2 eggs (120g)'},
+  {name:'Tofu / tempeh',group:'protein',serve:'170g'},
+  {name:'Nuts / seeds',group:'protein',serve:'30g (1/2 handful)'},
+  {name:'Cooked legumes (as protein)',group:'protein',serve:'1 cup (150g)'},
+  {name:'Chocolate',group:'discretionary',serve:'1 small bar / 25g'},
+  {name:'Chips / crisps',group:'discretionary',serve:'small packet (25g)'},
+  {name:'Cake / pastry',group:'discretionary',serve:'1 slice / small piece'},
+  {name:'Soft drink / sugary drink',group:'discretionary',serve:'250ml'},
+  {name:'Alcohol (standard drink)',group:'discretionary',serve:'1 standard drink'}
+];
+const TRK_STORE_KEY='fitbarTrackerLog';
+
+function trkTodayStr(){
+  const d=new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function trkGetAllLogs(){
+  try{return JSON.parse(localStorage.getItem(TRK_STORE_KEY))||{};}catch(e){return {};}
+}
+function trkSaveAllLogs(logs){localStorage.setItem(TRK_STORE_KEY,JSON.stringify(logs));}
+function trkCurrentDate(){
+  const el=document.getElementById('trk-date');
+  if(!el)return trkTodayStr();
+  if(!el.value)el.value=trkTodayStr();
+  return el.value;
+}
+function trkToday(){document.getElementById('trk-date').value=trkTodayStr();trkRender();}
+function trkShiftDay(delta){
+  const el=document.getElementById('trk-date');
+  const d=new Date(el.value||trkTodayStr());
+  d.setDate(d.getDate()+delta);
+  el.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  trkRender();
+}
+function trkPopulateSelects(){
+  const foodSel=document.getElementById('trk-food-select');
+  const groupNames={...Object.fromEntries(Object.entries(TRK_GROUPS).map(([k,v])=>[k,v.name])),discretionary:'Discretionary (extras)'};
+  Object.keys(groupNames).forEach(g=>{
+    const items=TRK_DB.filter(f=>f.group===g);
+    if(!items.length)return;
+    const og=document.createElement('optgroup');
+    og.label=groupNames[g];
+    items.forEach(f=>{
+      const opt=document.createElement('option');
+      opt.value=f.name;opt.dataset.group=f.group;opt.dataset.serve=f.serve;
+      opt.textContent=f.name;
+      og.appendChild(opt);
+    });
+    foodSel.appendChild(og);
+  });
+  const customGroupSel=document.getElementById('trk-custom-group');
+  Object.keys(groupNames).forEach(g=>{
+    const opt=document.createElement('option');
+    opt.value=g;opt.textContent=groupNames[g];
+    customGroupSel.appendChild(opt);
+  });
+  trkUpdateServeHint();
+}
+function trkUpdateServeHint(){
+  const sel=document.getElementById('trk-food-select');
+  const opt=sel.selectedOptions[0];
+  document.getElementById('trk-serve-hint').value=opt?opt.dataset.serve:'';
+}
+function trkToggleCustom(){
+  const row=document.getElementById('trk-custom-row');
+  const link=document.getElementById('trk-custom-link');
+  const show=row.style.display==='none';
+  row.style.display=show?'grid':'none';
+  link.textContent=show?'– Hide custom food':'+ Add a custom food not on the list';
+}
+function trkAddEntry(entry){
+  const date=trkCurrentDate();
+  const logs=trkGetAllLogs();
+  if(!logs[date])logs[date]=[];
+  logs[date].push(entry);
+  trkSaveAllLogs(logs);
+  trkRender();
+}
+function trkAddFromDb(){
+  const sel=document.getElementById('trk-food-select');
+  const opt=sel.selectedOptions[0];
+  if(!opt)return;
+  const serves=parseFloat(document.getElementById('trk-serves').value)||1;
+  trkAddEntry({name:opt.value,group:opt.dataset.group,serves:serves,serveHint:opt.dataset.serve});
+}
+function trkAddCustom(){
+  const name=document.getElementById('trk-custom-name').value.trim();
+  if(!name)return;
+  const group=document.getElementById('trk-custom-group').value;
+  const serves=parseFloat(document.getElementById('trk-custom-serves').value)||1;
+  trkAddEntry({name:name,group:group,serves:serves,serveHint:'custom entry'});
+  document.getElementById('trk-custom-name').value='';
+}
+function trkRemove(index){
+  const date=trkCurrentDate();
+  const logs=trkGetAllLogs();
+  if(!logs[date])return;
+  logs[date].splice(index,1);
+  trkSaveAllLogs(logs);
+  trkRender();
+}
+function trkRender(){
+  const date=trkCurrentDate();
+  const logs=trkGetAllLogs();
+  const entries=logs[date]||[];
+  const groupNames={discretionary:'Discretionary (extras)'};
+  Object.entries(TRK_GROUPS).forEach(([k,v])=>groupNames[k]=v.name);
+
+  const listEl=document.getElementById('trk-log');
+  listEl.innerHTML='';
+  if(!entries.length){
+    listEl.innerHTML='<li class="trk-empty">No foods logged for this day yet.</li>';
+  }else{
+    entries.forEach((e,i)=>{
+      const li=document.createElement('li');
+      li.innerHTML=`<div><div class="trk-entry-name">${e.name}</div><div class="trk-entry-meta">${e.serves} serve${e.serves==1?'':'s'} · ${e.serveHint||''}</div></div>
+        <div style="display:flex;align-items:center;gap:10px;"><span class="trk-entry-badge">${groupNames[e.group]||e.group}</span><button class="trk-remove" onclick="trkRemove(${i})" title="Remove">×</button></div>`;
+      listEl.appendChild(li);
+    });
+  }
+
+  const totals={};
+  Object.keys(TRK_GROUPS).forEach(g=>totals[g]=0);
+  let discretionary=0;
+  entries.forEach(e=>{
+    if(e.group==='discretionary')discretionary+=e.serves;
+    else if(totals.hasOwnProperty(e.group))totals[e.group]+=e.serves;
+  });
+
+  const groupsEl=document.getElementById('trk-groups');
+  groupsEl.innerHTML='';
+  Object.entries(TRK_GROUPS).forEach(([key,g])=>{
+    const consumed=totals[key];
+    const pct=Math.min(100,(consumed/g.target)*100);
+    const over=consumed>g.target;
+    const card=document.createElement('div');
+    card.className='trk-group-card';
+    card.innerHTML=`<div class="trk-group-head"><span class="trk-group-name">${g.name}</span><span class="trk-group-count${over?' over':''}">${trkFmt(consumed)}/${trkFmt(g.target)}</span></div>
+      <div class="trk-bar-track"><div class="trk-bar-fill${over?' over':''}" style="width:${pct}%"></div></div>
+      <div class="trk-group-sub">${over?'Over daily target':(g.target-consumed<=0?'Target met':trkFmt(g.target-consumed)+' serve'+(g.target-consumed==1?'':'s')+' to go')}</div>`;
+    groupsEl.appendChild(card);
+  });
+  document.getElementById('trk-discretionary').textContent=trkFmt(discretionary);
+}
+function trkFmt(n){return (Math.round(n*4)/4).toString();}
+
+document.addEventListener('DOMContentLoaded',function(){
+  if(document.getElementById('trk-food-select')){
+    document.getElementById('trk-date').value=trkTodayStr();
+    trkPopulateSelects();
+    trkRender();
+  }
+});
 </script>
 </body>
 </html>
